@@ -9,29 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            neon: '#167e1b',
-            'neon-bright': '#1fa826',
-            'neon-dim': '#0d5412',
-            'dark-base': '#000000',
-            'dark-card': '#0a0a0a',
-            'dark-border': '#111111',
-          },
-          fontFamily: {
-            mono: ['"JetBrains Mono"', 'monospace'],
-            display: ['Rajdhani', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
 
   <style>
     /* ─── ROOT VARIABLES ─── */ 
@@ -209,11 +187,9 @@
       81% { transform: translateX(0); opacity: 0; }
     }
 
-    /* ─── GLASS ─── */
+    /* ─── GLASS ─── (blur removed from cards: on a black page it's invisible but costs a lot while scrolling) */
     .glass {
-      background: rgba(10,10,10,0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(10,10,10,0.88);
       border: 1px solid rgba(22,126,27,0.18);
     }
     .glass-strong {
@@ -329,8 +305,7 @@
     .project-card {
       border-radius: 8px;
       border: 1px dashed rgba(22,126,27,0.35);
-      background: rgba(10,10,10,0.8);
-      backdrop-filter: blur(8px);
+      background: rgba(10,10,10,0.9);
       position: relative; overflow: hidden;
       transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
       text-decoration: none; display: block;
@@ -466,8 +441,9 @@
     .photo-bracket.tr { top: 0; right: 0; border-top: 2px solid var(--neon); border-right: 2px solid var(--neon); }
     .photo-bracket.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--neon); border-left: 2px solid var(--neon); }
     .photo-bracket.br { bottom: 0; right: 0; border-bottom: 2px solid var(--neon); border-right: 2px solid var(--neon); }
-    .photo-scan { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(22,126,27,0.6), transparent); z-index: 5; animation: photo-scan-anim 3s ease-in-out infinite; pointer-events: none; }
-    @keyframes photo-scan-anim { 0%{top:0%;opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{top:100%;opacity:0;} }
+    .photo-scan { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(22,126,27,0.6), transparent); z-index: 5; animation: photo-scan-anim 3s ease-in-out infinite; pointer-events: none; will-change: transform; }
+    @keyframes photo-scan-anim { 0%{transform:translateY(0);opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{transform:translateY(238px);opacity:0;} }
+    @media (max-width: 640px) { @keyframes photo-scan-anim { 0%{transform:translateY(0);opacity:0;} 10%{opacity:1;} 90%{opacity:1;} 100%{transform:translateY(178px);opacity:0;} } }
     .photo-slot {
       width: 100%; height: 100%; border-radius: 6px; overflow: hidden;
       border: 1px solid rgba(22,126,27,0.4);
@@ -482,10 +458,54 @@
       background: repeating-linear-gradient(45deg, rgba(22,126,27,0.03) 0px, rgba(22,126,27,0.03) 1px, transparent 1px, transparent 12px);
     }
     .photo-glitch-strip { position: absolute; left: 0; right: 0; background: rgba(22,126,27,0.08); pointer-events: none; z-index: 3; opacity: 0; }
-    .photo-glitch-strip.s1 { height: 4px; animation: glitch-strip1 5s infinite; }
-    .photo-glitch-strip.s2 { height: 2px; animation: glitch-strip2 5s infinite 0.5s; }
-    @keyframes glitch-strip1 { 0%,88%,100%{opacity:0;top:0;} 90%{opacity:1;top:35%;transform:translateX(-4px);} 92%{opacity:1;top:38%;transform:translateX(4px);} 94%{opacity:0;} }
-    @keyframes glitch-strip2 { 0%,82%,100%{opacity:0;top:0;} 84%{opacity:1;top:60%;transform:translateX(3px);} 86%{opacity:1;top:62%;transform:translateX(-3px);} 88%{opacity:0;} }
+    .photo-glitch-strip.s1 { top: 36%; height: 4px; animation: glitch-strip1 5s infinite; }
+    .photo-glitch-strip.s2 { top: 61%; height: 2px; animation: glitch-strip2 5s infinite 0.5s; }
+    @keyframes glitch-strip1 { 0%,88%,100%{opacity:0;} 90%{opacity:1;transform:translate(-4px,-3px);} 92%{opacity:1;transform:translate(4px,3px);} 94%{opacity:0;} }
+    @keyframes glitch-strip2 { 0%,82%,100%{opacity:0;} 84%{opacity:1;transform:translate(3px,-2px);} 86%{opacity:1;transform:translate(-3px,2px);} 88%{opacity:0;} }
+
+    /* ─── SKILL CATEGORIES ─── */
+    .skill-cat {
+      position: relative; border-radius: 14px;
+      padding: 1.4rem 1.5rem 1.75rem;
+      background: rgba(10,10,10,0.88);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-cat::after {
+      content: ''; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1rem; height: 1px;
+      background: linear-gradient(90deg, rgba(var(--c),0.35), rgba(var(--c),0.04));
+    }
+    .skill-cat:hover { transform: translateY(-3px); border-color: rgba(var(--c),0.35); box-shadow: 0 10px 30px rgba(var(--c),0.08); }
+    .skill-cat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 1.1rem; }
+    .skill-cat-head i { color: rgb(var(--c)); font-size: 0.85rem; width: 16px; text-align: center; }
+    .skill-cat-head h3 {
+      font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #cfd6dc;
+    }
+    .skill-cat-head .cat-count { margin-left: auto; font-size: 0.6rem; letter-spacing: 0.1em; color: rgba(var(--c),0.55); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 0.9rem; }
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      padding: 6px 14px; border-radius: 999px;
+      color: rgb(var(--c)); background: rgba(var(--c),0.07);
+      border: 1px solid rgba(var(--c),0.22);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+    .skill-tag:hover { background: rgba(var(--c),0.15); border-color: rgba(var(--c),0.5); }
+    body.light-mode .skill-cat { background: #fff; border-color: rgba(0,0,0,0.08); box-shadow: 0 1px 8px rgba(0,0,0,0.04); }
+    body.light-mode .skill-cat-head h3 { color: #1a1a1a; }
+    body.light-mode .skill-cat-head i,
+    body.light-mode .skill-tag { color: var(--ink); }
+    body.light-mode .skill-tag { background: rgba(var(--c),0.1); border-color: rgba(var(--c),0.35); }
+
+    /* ─── REDUCED MOTION ─── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      #hero-matrix, #matrix-canvas, .scan-line { display: none; }
+      html { scroll-behavior: auto; }
+    }
 
     /* ─── RESUME BUTTON ─── */
     .resume-btn {
@@ -525,8 +545,12 @@
       .photo-frame-wrap { width: 180px; height: 180px; }
     }
   </style>
+  <style>/* Tailwind (pre-compiled) */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.bottom-8{bottom:2rem}.left-1\/2{left:50%}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-px{height:1px}.min-h-\[220px\]{min-height:220px}.w-16{width:4rem}.w-4{width:1rem}.w-full{width:100%}.w-px{width:1px}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.animate-bounce{animation:bounce 1s infinite}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-neon\/10{border-color:rgba(22,126,27,.1)}.border-neon\/30{border-color:rgba(22,126,27,.3)}.bg-neon{--tw-bg-opacity:1;background-color:rgb(22 126 27/var(--tw-bg-opacity,1))}.bg-neon\/10{background-color:rgba(22,126,27,.1)}.bg-neon\/5{background-color:rgba(22,126,27,.05)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-neon\/40{--tw-gradient-from:rgba(22,126,27,.4) var(--tw-gradient-from-position);--tw-gradient-to:rgba(22,126,27,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-4{padding-top:1rem;padding-bottom:1rem}.text-center{text-align:center}.font-display{font-family:Rajdhani,sans-serif}.font-mono{font-family:JetBrains Mono,monospace}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-neon{--tw-text-opacity:1;color:rgb(22 126 27/var(--tw-text-opacity,1))}.text-neon\/30{color:rgba(22,126,27,.3)}.text-neon\/40{color:rgba(22,126,27,.4)}.text-neon\/50{color:rgba(22,126,27,.5)}.text-neon\/60{color:rgba(22,126,27,.6)}.text-neon\/70{color:rgba(22,126,27,.7)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/80{color:hsla(0,0%,100%,.8)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:text-neon:hover{--tw-text-opacity:1;color:rgb(22 126 27/var(--tw-text-opacity,1))}@keyframes bounce{0%,to{transform:translateY(-25%);animation-timing-function:cubic-bezier(.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,.2,1)}}.group:hover .group-hover\:animate-bounce{animation:bounce 1s infinite}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}}@media (min-width:768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:1024px){.lg\:w-auto{width:auto}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}}
+  </style>
 </head>
 <body>
+  <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode'); } catch (e) {}</script>
 
   <div class="scan-line"></div>
 
@@ -723,76 +747,59 @@
         <div class="w-16 h-px bg-neon mt-3"></div>
       </div>
 
-      <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 reveal">
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
 
-        <div class="bento-card glass neon-border skill-item" data-percent="75">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-brands fa-python text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Python</p><p class="text-neon/60 text-xs font-mono">50%</p></div>
+        <div class="skill-cat" style="--c:34,197,94; --ink:#15803d">
+          <div class="skill-cat-head"><i class="fa-solid fa-user-secret"></i><h3>Cybersecurity &amp; VAPT</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Penetration Testing</span>
+            <span class="skill-tag">Red Teaming</span>
+            <span class="skill-tag">Vulnerability Assessment</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:50%"></div></div>
         </div>
 
-        <div class="bento-card glass neon-border skill-item" data-percent="40">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-solid fa-terminal text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Bash Scripting</p><p class="text-neon/60 text-xs font-mono">40%</p></div>
+        <div class="skill-cat" style="--c:56,189,248; --ink:#0369a1">
+          <div class="skill-cat-head"><i class="fa-solid fa-shield-halved"></i><h3>Blue Team &amp; SOC</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Blue Teaming</span>
+            <span class="skill-tag">SOC Operations</span>
+            <span class="skill-tag">Wazuh (SIEM)</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:40%"></div></div>
         </div>
 
-        <div class="bento-card glass neon-border skill-item" data-percent="70">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-brands fa-linux text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Kali Linux</p><p class="text-neon/60 text-xs font-mono">70%</p></div>
+        <div class="skill-cat" style="--c:167,139,250; --ink:#6d28d9">
+          <div class="skill-cat-head"><i class="fa-solid fa-bug"></i><h3>Exploitation Tools</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Metasploit</span>
+            <span class="skill-tag">Burp Suite</span>
+            <span class="skill-tag">Hydra</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:70%"></div></div>
         </div>
 
-        <div class="bento-card glass neon-border skill-item" data-percent="55">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-solid fa-network-wired text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Wireshark</p><p class="text-neon/60 text-xs font-mono">55%</p></div>
+        <div class="skill-cat" style="--c:45,212,191; --ink:#0f766e">
+          <div class="skill-cat-head"><i class="fa-solid fa-code"></i><h3>Programming</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Bash</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:55%"></div></div>
         </div>
 
-        <div class="bento-card glass neon-border skill-item" data-percent="30">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-solid fa-shield-halved text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Metasploit</p><p class="text-neon/60 text-xs font-mono">30%</p></div>
+        <div class="skill-cat" style="--c:251,146,60; --ink:#c2410c">
+          <div class="skill-cat-head"><i class="fa-solid fa-network-wired"></i><h3>Network Analysis</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">Wireshark</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:30%"></div></div>
         </div>
 
-        <div class="bento-card glass neon-border skill-item" data-percent="35">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-solid fa-eye text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">Wazuh (SIEM)</p><p class="text-neon/60 text-xs font-mono">35%</p></div>
+        <div class="skill-cat" style="--c:244,63,94; --ink:#be123c">
+          <div class="skill-cat-head"><i class="fa-brands fa-linux"></i><h3>Operating Systems</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">Parrot Security OS</span>
+            <span class="skill-tag">Ubuntu</span>
           </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:35%"></div></div>
-        </div>
-
-        <div class="bento-card glass neon-border skill-item" data-percent="50">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="w-9 h-9 rounded flex items-center justify-center bg-neon/10 border border-neon/20">
-              <i class="fa-solid fa-tower-broadcast text-neon"></i>
-            </div>
-            <div><p class="text-white text-sm font-semibold">SOC Operations</p><p class="text-neon/60 text-xs font-mono">50%</p></div>
-          </div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" style="--target:50%"></div></div>
         </div>
 
       </div>
@@ -811,7 +818,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
 
         <!-- PROJECT 01: Nepal Mart -->
-        <a href="https://github.com/deekshantdahal12/E-commerce" target="_blank" class="project-card p-5 min-h-[220px]">
+        <a href="https://github.com/deekshantdahal12/E-commerce" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
           <div class="card-watermark">NEPAL MART</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
@@ -838,7 +845,7 @@
         </a>
 
         <!-- PROJECT 02: WinSOC -->
-        <a href="https://github.com/deekshantdahal12/PowershellSecurityOperation" target="_blank" class="project-card p-5 min-h-[220px]">
+        <a href="https://github.com/deekshantdahal12/PowershellSecurityOperation" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
           <div class="card-watermark">WinSOC</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
@@ -864,8 +871,8 @@
         </a>
 
         <!-- PROJECT 03: Email Analyzer -->
-        <a href="https://github.com/deekshantdahal12/email_analyzer" target="_blank" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark"></div>
+        <a href="https://github.com/deekshantdahal12/email_analyzer" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">EMAIL</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
           <div class="hover-overlay">
@@ -888,8 +895,8 @@
         </a>
 
         <!-- PROJECT 04: Mini SOAR -->
-        <a href="https://github.com/deekshantdahal12/Mini_SOAR" target="_blank" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark"></div>
+        <a href="https://github.com/deekshantdahal12/Mini_SOAR" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">SOAR</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
           <div class="hover-overlay">
@@ -904,7 +911,7 @@
             <span class="font-mono text-[10px] text-neon/50 tracking-widest">04 /</span>
             <span class="status-badge status-active">[ ACTIVE ]</span>
           </div>
-          <h3 class="font-display font-bold text-lg text-white/80 mb-2">SOAR </h3>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">SOAR</h3>
           <div class="space-y-1.5">
             <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Security Orchestration Automation and Response</p>
             <p class="text-gray-400 text-xs font-mono leading-relaxed">
@@ -914,7 +921,7 @@
         </a>
 
         <!-- PROJECT 05: VIRUS TOTAL -->
-        <a href="https://github.com/deekshantdahal12/VirusTotal-IOC-Checker" target="_blank" class="project-card p-5 min-h-[220px]">
+        <a href="https://github.com/deekshantdahal12/VirusTotal-IOC-Checker" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
           <div class="card-watermark">Virus Total</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
@@ -939,6 +946,9 @@
             </p>
           </div>
         </a>
+
+      </div>
+    </div>
   </section>
 
   <!-- ─── CONTACT ─── -->
@@ -996,17 +1006,17 @@
           </div>
           <div class="terminal-body">
             <p class="text-neon/50 text-xs font-mono mb-6">&gt; AVAILABLE CONNECTIONS:</p>
-            <a href="https://github.com/deekshantdahal12" target="_blank" class="social-cmd">
+            <a href="https://github.com/deekshantdahal12" target="_blank" rel="noopener noreferrer" class="social-cmd">
               <i class="fa-brands fa-github text-neon w-4"></i>
               <span class="cmd-text">$ connect --github</span>
               <span class="cmd-url ml-auto text-[11px]">github.com/deekshantdahal12</span>
             </a>
-            <a href="https://www.linkedin.com/in/deekshant-dahal-558839318/" target="_blank" class="social-cmd">
+            <a href="https://www.linkedin.com/in/deekshant-dahal-558839318/" target="_blank" rel="noopener noreferrer" class="social-cmd">
               <i class="fa-brands fa-linkedin text-neon w-4"></i>
               <span class="cmd-text">$ connect --linkedin</span>
               <span class="cmd-url ml-auto text-[11px]">linkedin/deekshant</span>
             </a>
-            <a href="https://x.com/DahalDeekshant" target="_blank" class="social-cmd">
+            <a href="https://x.com/DahalDeekshant" target="_blank" rel="noopener noreferrer" class="social-cmd">
               <i class="fa-brands fa-x-twitter text-neon w-4"></i>
               <span class="cmd-text">$ connect --twitter</span>
               <span class="cmd-url ml-auto text-[11px]">@DahalDeekshant</span>
@@ -1033,7 +1043,7 @@
   <!-- ─── FOOTER ─── -->
   <footer>
     <p class="font-mono">
-      &copy; 2025 <span>Deekshant Prabin Dahal</span> &nbsp;|&nbsp;
+      &copy; <span id="year" style="color:inherit">2025</span> <span>Deekshant Prabin Dahal</span> &nbsp;|&nbsp;
       <span>Defend. Detect. Respond.</span>
     </p>
     <p class="mt-2 text-[10px] text-gray-700">Press ` to open console</p>
@@ -1052,7 +1062,7 @@
     </div>
   </div>
 
-  <script defer>
+  <script>
     // ── CONTACT FORM ──
     (function() {
       const FORM_URL = 'https://formsubmit.co/ajax/d0d560f115b89394a1279fc7f02184f4';
@@ -1103,18 +1113,6 @@
     }, { threshold: 0.1 });
     revealEls.forEach(el => revealObserver.observe(el));
 
-    // ── SKILL BARS ──
-    const skillObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          const fill = e.target.querySelector('.skill-bar-fill');
-          if (fill) fill.style.width = e.target.dataset.percent + '%';
-          skillObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.3 });
-    document.querySelectorAll('.skill-item').forEach(el => skillObserver.observe(el));
-
     // ── ACTIVE NAV ──
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
@@ -1135,30 +1133,53 @@
     navMobile.addEventListener('click', () => { navMobile.classList.toggle('open'); mobileMenu.classList.toggle('hidden'); });
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navMobile.classList.remove('open'); mobileMenu.classList.add('hidden'); }));
 
+    // ── SHARED: run a canvas loop only while it's visible ──
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function makeLoop(target, fps, draw) {
+      let onScreen = false, raf = 0, last = 0;
+      const interval = 1000 / fps;
+      function frame(t) {
+        raf = requestAnimationFrame(frame);
+        if (t - last < interval) return;
+        last = t; draw();
+      }
+      function update() {
+        const shouldRun = onScreen && !document.hidden && !document.body.classList.contains('light-mode') && !reduceMotion;
+        if (shouldRun && !raf) raf = requestAnimationFrame(frame);
+        else if (!shouldRun && raf) { cancelAnimationFrame(raf); raf = 0; }
+      }
+      new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); }).observe(target);
+      document.addEventListener('visibilitychange', update);
+      return update;
+    }
+    function debounce(fn, ms) { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; }
+    const loopUpdaters = [];
+
     // ── MATRIX BG (skills) ──
     (function() {
       const canvas = document.getElementById('matrix-canvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { alpha: true });
       const skillsSection = document.getElementById('skills');
-      function resizeCanvas() { canvas.width = skillsSection.offsetWidth; canvas.height = skillsSection.offsetHeight; }
-      resizeCanvas(); window.addEventListener('resize', resizeCanvas);
       const chars = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>{}|/\\';
       const fontSize = 13;
-      let cols = Math.floor(canvas.width / fontSize);
-      let drops = Array(cols).fill(1);
+      let drops = [];
+      function resizeCanvas() {
+        canvas.width = skillsSection.offsetWidth; canvas.height = skillsSection.offsetHeight;
+        const cols = Math.floor(canvas.width / fontSize);
+        while (drops.length < cols) drops.push(Math.random() * -40);
+        drops.length = cols;
+      }
+      resizeCanvas(); window.addEventListener('resize', debounce(resizeCanvas, 200));
       function drawMatrix() {
         ctx.fillStyle = 'rgba(0,0,0,0.05)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#167e1b'; ctx.font = fontSize + 'px JetBrains Mono';
+        ctx.fillStyle = '#167e1b'; ctx.font = fontSize + 'px "JetBrains Mono", monospace';
         for (let i = 0; i < drops.length; i++) {
-          const char = chars[Math.floor(Math.random() * chars.length)];
-          ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+          ctx.fillText(chars[(Math.random() * chars.length) | 0], i * fontSize, drops[i] * fontSize);
           if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
           drops[i]++;
         }
-        cols = Math.floor(canvas.width / fontSize);
-        while (drops.length < cols) drops.push(1);
       }
-      setInterval(drawMatrix, 60);
+      loopUpdaters.push(makeLoop(skillsSection, 16, drawMatrix));
     })();
 
     // ── SECRET CONSOLE ──
@@ -1195,7 +1216,13 @@
       setTimeout(() => consoleCmdInput.focus(), bootLogs.length * 180 + 100);
     }
     function closeConsole() { consoleOpen = false; console_.classList.remove('open'); }
-    document.addEventListener('keydown', e => { if (e.key === '`') { e.preventDefault(); consoleOpen ? closeConsole() : openConsole(); } });
+    document.addEventListener('keydown', e => {
+      if (e.key !== '`') return;
+      const el = document.activeElement;
+      const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el !== consoleCmdInput;
+      if (typing) return;
+      e.preventDefault(); consoleOpen ? closeConsole() : openConsole();
+    });
     consoleClose.addEventListener('click', closeConsole);
     consoleCmdInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
@@ -1211,10 +1238,10 @@
 
     // ── THEME TOGGLE ──
     const themeBtn = document.getElementById('theme-toggle');
-    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
     themeBtn.addEventListener('click', () => {
       const isLight = document.body.classList.toggle('light-mode');
-      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) {}
+      loopUpdaters.forEach(fn => fn());
     });
 
     // ── HERO MATRIX ──
@@ -1224,31 +1251,37 @@
       const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEF<>{}[]|/\\';
       const FS = 14;
       const COLORS = ['#167e1b','#1fa826','#0d5412','#24c42b','#0f6614'];
-      let cols, drops, colColors, speeds;
+      const HEAD_FONT = `bold ${FS}px "JetBrains Mono", monospace`, TAIL_FONT = `${FS}px "JetBrains Mono", monospace`;
+      let cols = 0, drops = [], colColors = [], speeds = [];
+      const rc = () => CHARS[(Math.random() * CHARS.length) | 0];
       function resize() {
         hc.width = hc.offsetWidth; hc.height = hc.offsetHeight;
         cols = Math.floor(hc.width / FS);
         drops = Array.from({ length: cols }, () => Math.random() * -50);
-        colColors = Array.from({ length: cols }, () => COLORS[Math.floor(Math.random() * COLORS.length)]);
+        colColors = Array.from({ length: cols }, () => COLORS[(Math.random() * COLORS.length) | 0]);
         speeds = Array.from({ length: cols }, () => 0.3 + Math.random() * 0.7);
       }
-      resize(); window.addEventListener('resize', resize);
+      resize(); window.addEventListener('resize', debounce(resize, 200));
       function drawHeroMatrix() {
-        hx.fillStyle = 'rgba(0,0,0,0.09)'; hx.fillRect(0, 0, hc.width, hc.height);
-        for (let i = 0; i < drops.length; i++) {
-          const char = CHARS[Math.floor(Math.random() * CHARS.length)];
+        hx.globalAlpha = 1;
+        hx.fillStyle = 'rgba(0,0,0,0.12)'; hx.fillRect(0, 0, hc.width, hc.height);
+        // trails (one font change per frame instead of two per column)
+        hx.font = TAIL_FONT; hx.globalAlpha = 0.45;
+        for (let i = 0; i < cols; i++) { hx.fillStyle = colColors[i]; hx.fillText(rc(), i * FS, drops[i] * FS + FS); }
+        // heads
+        hx.font = HEAD_FONT; hx.globalAlpha = 1; hx.fillStyle = 'rgba(127,255,130,0.6)';
+        for (let i = 0; i < cols; i++) {
           const y = drops[i] * FS;
-          hx.fillStyle = 'rgba(127,255,130,0.6)'; hx.font = `bold ${FS}px JetBrains Mono`;
-          hx.fillText(char, i * FS, y);
-          hx.globalAlpha = 0.45; hx.fillStyle = colColors[i]; hx.font = `${FS}px JetBrains Mono`;
-          hx.fillText(CHARS[Math.floor(Math.random() * CHARS.length)], i * FS, y + FS);
-          hx.globalAlpha = 1.0;
-          if (y > hc.height && Math.random() > 0.97) { drops[i] = 0; colColors[i] = COLORS[Math.floor(Math.random() * COLORS.length)]; }
-          drops[i] += speeds[i] * 0.6;
+          hx.fillText(rc(), i * FS, y);
+          if (y > hc.height && Math.random() > 0.97) { drops[i] = 0; colColors[i] = COLORS[(Math.random() * COLORS.length) | 0]; }
+          drops[i] += speeds[i] * 0.85;
         }
       }
-      setInterval(drawHeroMatrix, 25);
+      loopUpdaters.push(makeLoop(document.getElementById('home'), 30, drawHeroMatrix));
     })();
+
+    // ── FOOTER YEAR ──
+    const yr = document.getElementById('year'); if (yr) yr.textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
