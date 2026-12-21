@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deekshant Prabin Dahal | SOC Analyst</title>
+  <meta name="description" content="Deekshant Prabin Dahal is an enthusiastic SOC Analyst from Nepal, currently on an exciting journey to develop skills in various areas of digital security and technology.">
+ <meta name="keywords" content="Deekshant Prabin Dahal, Deekshant Dahal, SOC Analyst, cybersecurity, blue team, threat detection, SIEM, Wazuh, VAPT, penetration testing, Nepal">
+  <meta name="author" content="Deekshant Prabin Dahal">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="canonical" href="https://deekshantdahal.com.np/">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://deekshantdahal.com.np/">
+  <meta property="og:title" content="Deekshant Prabin Dahal | SOC Analyst">
+  <meta property="og:description" content="SOC Analyst from Nepal: blue team, threat detection, SIEM and security automation projects.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@DahalDeekshant">
+  <meta name="twitter:title" content="Deekshant Prabin Dahal | SOC Analyst">
+  <meta name="twitter:description" content="SOC Analyst from Nepal: blue team, threat detection, SIEM and security automation projects.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="12" fill="%23000"/%3E%3Crect x="1.5" y="1.5" width="61" height="61" rx="11" fill="none" stroke="%23167e1b" stroke-width="3"/%3E%3Cpath d="M15 20l14 12-14 12" fill="none" stroke="%231fa826" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/%3E%3Crect x="33" y="41" width="17" height="6" rx="2" fill="%237fff82"/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Deekshant Prabin Dahal",
+    "url": "https://deekshantdahal.com.np/",
+    "jobTitle": "SOC Analyst",
+    "email": "mailto:deekshantdahal@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+    "knowsAbout": ["Security Operations", "Threat Detection", "SIEM", "Wazuh", "Penetration Testing", "Python", "PowerShell"],
+    "sameAs": [
+      "https://github.com/deekshantdahal12",
+      "https://www.linkedin.com/in/deekshant-dahal-558839318/",
+      "https://x.com/DahalDeekshant",
+      "https://medium.com/@deekshant_dahal"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>try { var a = localStorage.getItem('accent'); if (a) document.documentElement.dataset.accent = a; } catch (e) {}</script>
+  <link rel="stylesheet" href="css/style.css" />
+
+</head>
+<body>
+  <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode'); } catch (e) {}</script>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div id="boot" aria-hidden="true"><div id="boot-log"></div><p class="boot-skip">press any key to skip</p></div>
+  <script>
+  (function () {
+    var b = document.body, seen = false;
+    try { seen = sessionStorage.getItem('booted') === '1'; } catch (e) {}
+    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    b.classList.add('booting');
+    var lines = ['[ OK ] Mounting /home/deekshant', '[ OK ] Starting threat detection service', '[ OK ] Loading SOC dashboard', '[ OK ] Establishing secure channel', '> ACCESS GRANTED. Welcome, guest.'];
+    var log = document.getElementById('boot-log'), i = 0, done = false, t;
+    function finish() {
+      if (done) return; done = true; clearTimeout(t);
+      try { sessionStorage.setItem('booted', '1'); } catch (e) {}
+      document.getElementById('boot').classList.add('out');
+      setTimeout(function () { b.classList.remove('booting'); }, 380);
+      removeEventListener('keydown', finish); removeEventListener('pointerdown', finish);
+    }
+    function next() {
+      if (i < lines.length) {
+        var p = document.createElement('p'); p.textContent = lines[i];
+        if (i === lines.length - 1) p.className = 'grant';
+        log.appendChild(p); i++; t = setTimeout(next, i === lines.length ? 420 : 170);
+      } else finish();
+    }
+    addEventListener('keydown', finish); addEventListener('pointerdown', finish);
+    t = setTimeout(next, 150);
+  })();
+
+  </script>
+
+  <script>
+  (function () {
+    var ctx = null, on = false;
+    try { on = localStorage.getItem('sound') === 'on'; } catch (e) {}
+    function tone(f, d, type, vol, slide) {
+      if (!on) return;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ctx.createOscillator(), g = ctx.createGain(), n = ctx.currentTime;
+        o.type = type || 'square'; o.frequency.setValueAtTime(f, n);
+        if (slide) o.frequency.exponentialRampToValueAtTime(slide, n + d);
+        g.gain.setValueAtTime(vol || 0.04, n); g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+        o.connect(g); g.connect(ctx.destination); o.start(n); o.stop(n + d + 0.02);
+      } catch (e) {}
+    }
+    window.sfx = {
+      get on() { return on; },
+      set: function (v) { on = !!v; try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {} document.dispatchEvent(new Event('sfxchange')); if (on) tone(880, .08, 'square', .04, 1320); },
+      click: function () { tone(1400, .03, 'square', .025); },
+      key: function () { tone(2200 + Math.random() * 400, .015, 'square', .012); },
+      ok: function () { tone(660, .06, 'square', .03, 990); },
+      err: function () { tone(220, .18, 'sawtooth', .035, 110); },
+      grant: function () { [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { tone(f, .16, 'square', .035); }, i * 90); }); },
+      pulse: function () { tone(500, .25, 'sine', .04, 1500); }
+    };
+  })();
+
+  </script>
+
+  <div class="scan-line"></div>
+  <canvas id="net-bg" aria-hidden="true"></canvas>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+  <button id="to-top" type="button" aria-label="Back to top">
+    <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22"/></svg>
+    <i class="fa-solid fa-arrow-up text-xs"></i>
+  </button>
+
+  <nav id="navbar" class="px-6 md:px-12">
+    <div class="max-w-6xl mx-auto flex items-center justify-between h-14">
+      <a href="#home" class="font-mono text-sm text-neon tracking-widest" data-recon="flag{v13w_s0urc3_1s_r3c0n_101}">
+        &gt; DPD<span class="cert-cursor">_</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home"     class="nav-link">Home</a>
+        <a href="#about"    class="nav-link">About</a>
+        <a href="#skills"   class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#writeups" class="nav-link">Write-ups</a>
+        <a href="#contact"  class="nav-link">Contact</a>
+      </div>
+      <div class="nav-tools">
+      <div id="accent-wrap">
+        <button id="accent-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="accent-menu" aria-label="Colour theme" title="Colour theme"><i class="fa-solid fa-palette"></i></button>
+        <div id="accent-menu" role="radiogroup" aria-label="Colour theme" hidden>
+          <button type="button" role="radio" data-accent="green" aria-label="Green, SOC" title="Green / SOC"><span></span></button>
+          <button type="button" role="radio" data-accent="amber" aria-label="Amber, retro terminal" title="Amber / Retro"><span></span></button>
+          <button type="button" role="radio" data-accent="cyan" aria-label="Cyan, blue team" title="Cyan / Blue team"><span></span></button>
+          <button type="button" role="radio" data-accent="red" aria-label="Red, red team" title="Red / Red team"><span></span></button>
+        </div>
+      </div>
+      <button id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound effects off" title="Sound effects"><i class="fa-solid fa-volume-xmark"></i></button>
+      <div id="theme-toggle-wrap" title="Toggle light / dark mode">
+        <span class="toggle-icon text-neon">☀</span>
+        <button id="theme-toggle" aria-label="Toggle theme"></button>
+        <span class="toggle-icon text-neon">☾</span>
+      </div>
+      </div>
+      <button id="nav-mobile" class="md:hidden flex flex-col gap-1.5 p-1" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-neon/10 py-4">
+      <div class="flex flex-col gap-4 px-2">
+        <a href="#home"     class="nav-link">// Home</a>
+        <a href="#about"    class="nav-link">// About</a>
+        <a href="#skills"   class="nav-link">// Skills</a>
+        <a href="#projects" class="nav-link">// Projects</a>
+        <a href="#writeups" class="nav-link">// Write-ups</a>
+        <a href="#contact"  class="nav-link">// Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <section id="home">
+    <canvas id="hero-matrix" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+    <div class="hero-content text-center px-6">
+      <div class="mb-3">
+        <span class="font-mono text-xs tracking-[0.3em] text-neon/70 uppercase">&gt; Initializing Profile...</span>
+      </div>
+      <h1 class="glitch font-display font-bold text-white leading-tight mb-4"
+          data-text="Deekshant Prabin Dahal"
+          style="font-size: clamp(2rem, 6vw, 4rem);">
+        Deekshant Prabin Dahal
+      </h1>
+      <div class="font-mono text-sm md:text-base mb-6 h-6 flex items-center justify-center gap-2">
+        <span class="text-neon/50">&gt;</span>
+        <span class="typewriter-text" id="typewriter"></span>
+        <span class="typewriter-cursor"></span>
+      </div>
+      <p class="font-mono text-xs md:text-sm text-neon/70 tracking-widest mb-10 uppercase">
+        "Control + Alt + Delete Your Security Risks"
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#projects" class="btn-terminal">[ View Projects ]</a>
+        <a href="#contact"  class="btn-terminal">[ Contact Me ]</a>
+        <a href="Deekshant_Dahal_SOC_Analyst_Resume.pdf"
+           download="Deekshant_Dahal_SOC_Analyst_Resume.pdf"
+           class="btn-terminal flex items-center gap-2">
+          <i class="fa-solid fa-file-arrow-down text-xs"></i>
+          [ Resume ]
+        </a>
+      </div>
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="font-mono text-[10px] text-neon/40 tracking-widest">SCROLL</span>
+        <div class="w-px h-8 bg-gradient-to-b from-neon/40 to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="section-header">&gt; cat about.txt</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="w-16 h-px bg-neon mt-3"></div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-10 items-start">
+
+        <div class="reveal flex-shrink-0 flex flex-col items-center gap-6 w-full lg:w-auto">
+          <div class="photo-frame-wrap">
+            <div class="photo-ring-outer"></div>
+            <div class="photo-ring-inner"></div>
+            <div class="photo-bracket tl"></div>
+            <div class="photo-bracket tr"></div>
+            <div class="photo-bracket bl"></div>
+            <div class="photo-bracket br"></div>
+            <div class="photo-scan"></div>
+            <div class="photo-slot">
+              <img
+                id="profile-img"
+                src="Copy.webp"
+                width="480" height="421" decoding="async" loading="lazy"
+                alt="Deekshant Prabin Dahal"
+                onerror="this.style.display='none'; document.getElementById('photo-placeholder').style.display='flex';"
+              />
+              <div id="photo-placeholder" class="photo-placeholder-inner" style="display:none;">
+                <i class="fa-solid fa-user text-neon/30 text-5xl mb-3"></i>
+                <span class="font-mono text-[10px] text-neon/40 tracking-widest text-center leading-relaxed">
+                  // Add your image<br>as Copy.webp
+                </span>
+              </div>
+            </div>
+            <div class="photo-glitch-strip s1"></div>
+            <div class="photo-glitch-strip s2"></div>
+            <div class="photo-wipe" aria-hidden="true"></div>
+            <div class="photo-tag" aria-hidden="true"><i class="fa-solid fa-check"></i> IDENTITY VERIFIED</div>
+          </div>
+
+          <div class="text-center">
+            <p class="font-display font-bold text-white text-lg tracking-wide">Deekshant Prabin Dahal</p>
+            <p class="font-mono text-xs text-neon/70 mt-1 tracking-widest">SOC Analyst</p>
+            <div class="flex items-center justify-center gap-2 mt-3">
+              <span class="ping-dot"></span>
+              <span class="font-mono text-[10px] text-gray-500 tracking-widest">ONLINE &amp; AVAILABLE</span>
+            </div>
+            <a href="Deekshant_Dahal_SOC_Analyst_Resume.pdf"
+               download="Deekshant_Dahal_SOC_Analyst_Resume.pdf"
+               class="resume-btn mt-5 inline-flex items-center gap-2 group">
+              <span class="resume-btn-icon">
+                <i class="fa-solid fa-file-arrow-down text-xs group-hover:animate-bounce"></i>
+              </span>
+              <span>[ DOWNLOAD RESUME ]</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal stagger">
+
+          <div class="bento-card glass neon-border relative sm:col-span-2" data-file="bio.md">
+            <div class="corner-tl"></div>
+            <div class="corner-br"></div>
+            <p class="card-label">// bio.md</p>
+            <h3 class="card-title">Who Am I?</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              I'm <span class="text-neon">Deekshant Prabin Dahal</span>, an undergraduate IT student at Padmashree College, Tinkune, with a deep passion for cybersecurity. I specialize in threat detection, log analysis, and security operations — driven by the belief that every system has a story waiting to be uncovered.
+            </p>
+            <p class="text-gray-500 text-sm leading-relaxed mt-3">
+              I'm currently building my skills in offensive and defensive security.
+            </p>
+          </div>
+
+          <div class="bento-card glass neon-border relative" data-file="education.log">
+            <div class="corner-tl"></div>
+            <p class="card-label">// education.log</p>
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-graduation-cap text-neon text-lg"></i>
+              <h3 class="card-title">Education</h3>
+            </div>
+            <p class="text-white font-semibold text-sm">B.I.T</p>
+            <p class="text-gray-400 text-xs mt-1">Bachelor of Information Technology</p>
+            <p class="text-neon/70 text-xs mt-1">Padmashree College, Tinkune</p>
+            <div class="mt-3 flex items-center gap-2">
+              <span class="ping-dot"></span>
+              <span class="text-xs text-gray-500">Currently Pursuing</span>
+            </div>
+          </div>
+
+          <div class="bento-card glass neon-border relative" data-file="mission.exe">
+            <div class="corner-tl"></div>
+            <p class="card-label">// mission.exe</p>
+            <div class="flex items-center gap-2 mb-3">
+              <i class="fa-solid fa-crosshairs text-neon text-lg"></i>
+              <h3 class="card-title">Current Mission</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Learning SOC workflows, threat intelligence, and building a home lab. Exploring SIEM platforms (Wazuh), packet analysis (Wireshark), and offensive security fundamentals.
+            </p>
+            <p class="text-neon/60 text-xs mt-3 font-mono">TARGET :: Log parsing → pentesting.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="py-24 px-6 relative overflow-hidden">
+    <canvas id="matrix-canvas" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></canvas>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="reveal mb-12">
+        <p class="section-header">&gt; SCANNING SKILL MATRIX...</p>
+        <h2 class="section-title">Skills</h2>
+        <div class="w-16 h-px bg-neon mt-3"></div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal stagger">
+
+        <div class="skill-cat" style="--c:34,197,94; --ink:#15803d">
+          <div class="skill-cat-head"><i class="fa-solid fa-user-secret"></i><h3>Cybersecurity &amp; VAPT</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Penetration Testing</span>
+            <span class="skill-tag">Red Teaming</span>
+            <span class="skill-tag">Vulnerability Assessment</span>
+          </div>
+        </div>
+
+        <div class="skill-cat" style="--c:56,189,248; --ink:#0369a1">
+          <div class="skill-cat-head"><i class="fa-solid fa-shield-halved"></i><h3>Blue Team &amp; SOC</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Blue Teaming</span>
+            <span class="skill-tag">SOC Operations</span>
+            <span class="skill-tag">Wazuh (SIEM)</span>
+          </div>
+        </div>
+
+        <div class="skill-cat" style="--c:167,139,250; --ink:#6d28d9">
+          <div class="skill-cat-head"><i class="fa-solid fa-bug"></i><h3>Exploitation Tools</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Metasploit</span>
+            <span class="skill-tag">Burp Suite</span>
+            <span class="skill-tag">Hydra</span>
+          </div>
+        </div>
+
+        <div class="skill-cat" style="--c:45,212,191; --ink:#0f766e">
+          <div class="skill-cat-head"><i class="fa-solid fa-code"></i><h3>Programming</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Bash</span>
+          </div>
+        </div>
+
+        <div class="skill-cat" style="--c:251,146,60; --ink:#c2410c">
+          <div class="skill-cat-head"><i class="fa-solid fa-network-wired"></i><h3>Network Analysis</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">Wireshark</span>
+          </div>
+        </div>
+
+        <div class="skill-cat" style="--c:244,63,94; --ink:#be123c">
+          <div class="skill-cat-head"><i class="fa-brands fa-linux"></i><h3>Operating Systems</h3></div>
+          <div class="skill-tags">
+            <span class="skill-tag">Kali Linux</span>
+            <span class="skill-tag">Parrot Security OS</span>
+            <span class="skill-tag">Ubuntu</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="section-header">&gt; ls -la ./projects/</p>
+        <h2 class="section-title">Projects</h2>
+        <div class="w-16 h-px bg-neon mt-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal stagger">
+
+        <a href="https://github.com/deekshantdahal12/E-commerce" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">NEPAL MART</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="hover-overlay">
+            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
+            <div class="flex flex-wrap gap-1 justify-center px-4">
+              <span class="tech-pill">PHP</span>
+              <span class="tech-pill">MySQL</span>
+              <span class="tech-pill">JavaScript</span>
+              <span class="tech-pill">Stripe API</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">01 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Nepal Mart</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Multi-Vendor E-Commerce Platform</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              A multi-vendor ecommerce platform connecting local farmers and businesses with customers for fresh local produce. Features vendor management, product ratings, reviews, and integrated Stripe payment processing.
+            </p>
+          </div>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/PowershellSecurityOperation" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">WinSOC</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="hover-overlay">
+            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
+            <div class="flex flex-wrap gap-1 justify-center px-4">
+              <span class="tech-pill">Windows Event Log API</span>
+              <span class="tech-pill">Registry / WMI · MITRE ATT&CK Framework</span>
+              <span class="tech-pill"> SHA-256 File Hashing</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">02 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">WinSOC</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Windows Security Operations & Compliance Toolkit</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              An enterprise-grade PowerShell toolkit that unifies security auditing, real-time threat detection, brute force analysis, memory forensics, and MITRE ATT&CK-mapped compliance reporting into a single, interactive platform for Windows environments.
+            </p>
+          </div>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/email_analyzer" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">EMAIL</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="hover-overlay">
+            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
+            <div class="flex flex-wrap gap-1 justify-center px-4">
+              <span class="tech-pill">Python</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">03 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Email Analyzer</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Analyze Header of the Email</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              This Python script uses regular expressions to analyze raw email headers and calculate a phishing risk score based on security protocol failures.
+            </p>
+          </div>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/Mini_SOAR" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">SOAR</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="hover-overlay">
+            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
+            <div class="flex flex-wrap gap-1 justify-center px-4">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">REST APIs</span>
+              <span class="tech-pill">SOAR & Incident Response Playbook</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">04 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">SOAR</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Security Orchestration Automation and Response</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              SOAR is a security framework that connects different security tools together and uses automated workflows to investigate and respond to cyber threats without needing human intervention.
+            </p>
+          </div>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/VirusTotal-IOC-Checker" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">Virus Total</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="hover-overlay">
+            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
+            <div class="flex flex-wrap gap-1 justify-center px-4">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">VirusTotal API</span>
+              <span class="tech-pill">CTI</span>
+              <span class="tech-pill">IOC</span>
+            </div>
+          </div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">05 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Virus Total</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// VirusTotal Automated IOC Scanner</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+            This Python script acts as an automated threat intelligence scanner that identifies, classifies, and checks Indicators of Compromise (IOCs) against the VirusTotal API to flag malicious infrastructure.
+            </p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="writeups" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="section-header">&gt; cat ./writeups/*.md</p>
+        <h2 class="section-title">Write-ups</h2>
+        <div class="w-16 h-px bg-neon mt-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 reveal stagger">
+        <a href="https://medium.com/@deekshant_dahal/exploring-beyond-defensive-security-my-first-hands-on-offensive-security-experience-a4d7a1674b8d" target="_blank" rel="noopener noreferrer" class="bento-card glass neon-border writeup-card">
+          <div class="writeup-icon" aria-hidden="true"><i class="fa-brands fa-medium"></i></div>
+          <div class="writeup-body">
+            <p class="card-label">// MEDIUM · OFFENSIVE SECURITY</p>
+            <h3 class="card-title">Exploring Beyond Defensive Security: My First Hands-On Offensive Security Experience</h3>
+            <p class="writeup-text">My first hands-on step from defensive security into offensive security, written up on Medium.</p>
+            <span class="writeup-cta">$ read --full <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="https://medium.com/@deekshant_dahal" target="_blank" rel="noopener noreferrer" class="bento-card glass neon-border writeup-card writeup-more">
+          <div class="writeup-icon" aria-hidden="true"><i class="fa-solid fa-terminal"></i></div>
+          <div class="writeup-body">
+            <p class="card-label">// tail -f ./writeups</p>
+            <h3 class="card-title">More write-ups on the way</h3>
+            <p class="writeup-text">Follow on Medium to catch the next one.</p>
+            <span class="writeup-cta">$ follow --medium <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="section-header">&gt; OPENING TRANSMISSION CHANNEL...</p>
+        <h2 class="section-title">Contact</h2>
+        <div class="w-16 h-px bg-neon mt-3"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <div class="terminal-window reveal">
+          <div class="terminal-titlebar">
+            <span class="terminal-dot" style="background:#ff5f57"></span>
+            <span class="terminal-dot" style="background:#febc2e"></span>
+            <span class="terminal-dot" style="background:#28c840"></span>
+            <span class="ml-3 text-xs text-gray-600 font-mono">transmission.sh</span>
+          </div>
+          <div class="terminal-body">
+            <p class="text-neon/50 text-xs font-mono mb-4">&gt; SECURE CHANNEL ESTABLISHED. COMPOSE MESSAGE.</p>
+            <form id="contact-form" method="POST">
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" value="New Transmission from Portfolio — Deekshant" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="terminal-line">
+                <span class="terminal-prompt">guest@deekshant:~$</span>
+                <input type="text" name="name" required autocomplete="name" aria-label="Your name" placeholder="enter_name ▆" class="terminal-input" />
+              </div>
+              <div class="terminal-line">
+                <span class="terminal-prompt">guest@deekshant:~$</span>
+                <input type="email" name="email" required autocomplete="email" aria-label="Your email" placeholder="enter_email ▆" class="terminal-input" />
+              </div>
+              <div class="terminal-line items-start">
+                <span class="terminal-prompt mt-2">guest@deekshant:~$</span>
+                <textarea name="message" required aria-label="Your message" placeholder="enter_message ▆" class="terminal-textarea"></textarea>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-4">
+                <span id="form-status" class="text-xs font-mono hidden" role="status" aria-live="polite"></span>
+                <button type="submit" id="form-submit-btn" class="btn-terminal text-sm ml-auto">[ SEND_TRANSMISSION ]</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="terminal-window reveal">
+          <div class="terminal-titlebar">
+            <span class="terminal-dot" style="background:#ff5f57"></span>
+            <span class="terminal-dot" style="background:#febc2e"></span>
+            <span class="terminal-dot" style="background:#28c840"></span>
+            <span class="ml-3 text-xs text-gray-600 font-mono">connections.sh</span>
+          </div>
+          <div class="terminal-body">
+            <p class="text-neon/50 text-xs font-mono mb-6">&gt; AVAILABLE CONNECTIONS:</p>
+            <a href="https://github.com/deekshantdahal12" target="_blank" rel="noopener noreferrer" class="social-cmd">
+              <i class="fa-brands fa-github text-neon w-4"></i>
+              <span class="cmd-text">$ connect --github</span>
+              <span class="cmd-url ml-auto text-[11px]">github.com/deekshantdahal12</span>
+            </a>
+            <a href="https://www.linkedin.com/in/deekshant-dahal-558839318/" target="_blank" rel="noopener noreferrer" class="social-cmd">
+              <i class="fa-brands fa-linkedin text-neon w-4"></i>
+              <span class="cmd-text">$ connect --linkedin</span>
+              <span class="cmd-url ml-auto text-[11px]">linkedin/deekshant</span>
+            </a>
+            <a href="https://x.com/DahalDeekshant" target="_blank" rel="noopener noreferrer" class="social-cmd">
+              <i class="fa-brands fa-x-twitter text-neon w-4"></i>
+              <span class="cmd-text">$ connect --twitter</span>
+              <span class="cmd-url ml-auto text-[11px]">@DahalDeekshant</span>
+            </a>
+            <a href="https://medium.com/@deekshant_dahal" target="_blank" rel="noopener noreferrer" class="social-cmd">
+              <i class="fa-brands fa-medium text-neon w-4"></i>
+              <span class="cmd-text">$ connect --medium</span>
+              <span class="cmd-url ml-auto text-[11px]">@deekshant_dahal</span>
+            </a>
+            <a href="mailto:deekshantdahal@gmail.com" class="social-cmd">
+              <i class="fa-solid fa-envelope text-neon w-4"></i>
+              <span class="cmd-text">$ mail --to</span>
+              <span class="cmd-url ml-auto text-[11px]">deekshantdahal@gmail.com</span>
+            </a>
+            <div class="mt-8 p-4 rounded border border-neon/10 bg-neon/5">
+              <p class="text-xs text-gray-600 font-mono leading-relaxed">
+                <span class="text-neon">[INFO]</span> Response time: ~24hrs<br>
+                <span class="text-neon">[INFO]</span> Preferred channel: Email<br>
+                <span class="text-neon">[TIP]</span> Press <kbd class="bg-neon/10 border border-neon/30 px-1 rounded text-neon">`</kbd> for secret console
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <footer>
+    <p class="font-mono">
+      &copy; <span id="year" style="color:inherit">2025</span> <span>Deekshant Prabin Dahal</span> &nbsp;|&nbsp;
+      <span>Defend. Detect. Respond.</span>
+    </p>
+    <p class="mt-2 text-[10px] footer-hint">Press ` or tap &gt;_ to open the console</p>
+  </footer>
+
+  <button id="console-launch" type="button" aria-label="Open the console" title="Open the console (`)">&gt;<span class="cl-cursor">_</span></button>
+
+  <div id="secret-console">
+    <div id="console-titlebar">
+      <span class="text-neon text-xs"><span class="console-dots"><i></i><i></i><i></i></span>guest@deekshant:~$</span>
+      <span class="c-btns">
+        <button id="console-max" class="text-gray-600 hover:text-neon text-xs transition-colors" aria-label="Maximize console">[□]</button>
+        <button id="console-close" class="text-gray-600 hover:text-neon text-xs transition-colors">[×] close</button>
+      </span>
+    </div>
+    <div id="console-output"></div>
+    <div id="console-input-line">
+      <span class="text-neon text-xs">$</span>
+      <input id="console-cmd" type="text" aria-label="Console command" placeholder="type help..." autocomplete="off" spellcheck="false" />
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
