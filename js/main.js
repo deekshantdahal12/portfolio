@@ -358,9 +358,9 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
         if (!a || (a === 'light') !== isLight) document.getElementById('theme-toggle').click();
         await out([{ t: `Theme set to ${document.body.classList.contains('light-mode') ? 'light' : 'dark'}.`, c: 'log-sys' }]);
       } },
-      blog: { d: 'read the latest write-up', f: async () => {
-        const a = document.querySelector('#writeups .writeup-card');
-        await out([{ t: `<span class="log-key">▸</span> <a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">${esc(txt(a.querySelector('h3')))}</a>`, h: true }, { t: 'Type "goto writeups" to see it on the page.', c: 'log-dim' }]);
+      blog: { d: 'read my write-ups', f: async () => {
+        const posts = [...document.querySelectorAll('#writeups .writeup-card:not(.writeup-more)')];
+        await out([...posts.map(a => ({ t: `<span class="log-key">▸</span> <a href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">${esc(txt(a.querySelector('h3')))}</a>`, h: true })), { t: 'Type "goto writeups" to see it on the page.', c: 'log-dim' }]);
       } },
       sound: { d: 'sound effects: sound on | sound off', f: async (args) => {
         const v = (args[0] || '').toLowerCase();
