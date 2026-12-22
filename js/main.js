@@ -579,25 +579,6 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
     }));
     document.querySelectorAll('#mobile-menu .nav-link').forEach((el, i) => el.style.setProperty('--i', i));
 
-    const glyphs = '01<>/\\{}[]#$%&*アイウエオ';
-    function scramble(el) {
-      const final = el.dataset.final || el.textContent;
-      el.dataset.final = final;
-      if (reduce) return;
-      let frame = 0; const total = 22;
-      el.setAttribute('aria-label', final);
-      const tick = () => {
-        const done = Math.floor((frame / total) * final.length);
-        el.textContent = final.split('').map((ch, k) => k < done || ch === ' ' ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
-        if (frame++ < total) requestAnimationFrame(() => setTimeout(tick, 28)); else el.textContent = final;
-      };
-      tick();
-    }
-    const titleObs = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { scramble(e.target); titleObs.unobserve(e.target); }
-    }), { threshold: 0.6 });
-    document.querySelectorAll('.section-title').forEach(t => titleObs.observe(t));
-
     const bar = document.getElementById('scroll-progress');
     const nav = document.getElementById('navbar');
     const toTop = document.getElementById('to-top');
@@ -637,21 +618,6 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
       });
     });
 
-    const randText = t => t.split('').map(ch => ch === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]).join('');
-    function decodeLater(el, delay) {
-      const final = el.dataset.final || el.textContent.trim();
-      el.dataset.final = final; el.setAttribute('aria-label', final);
-      el.textContent = randText(final);
-      setTimeout(() => {
-        let frame = 0; const total = 20;
-        const tick = () => {
-          const done = Math.floor((frame / total) * final.length);
-          el.textContent = final.split('').map((ch, k) => k < done || ch === ' ' ? ch : glyphs[(Math.random() * glyphs.length) | 0]).join('');
-          if (frame++ < total) setTimeout(tick, 30); else el.textContent = final;
-        };
-        tick();
-      }, delay);
-    }
     function typeLater(el, delay, speed = 22) {
       const final = el.dataset.final || el.textContent.trim();
       el.dataset.final = final; el.setAttribute('aria-label', final);
@@ -665,13 +631,11 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
         tick();
       }, delay);
     }
-    const DECODE = '.card-title, .skill-cat-head h3, .project-card h3';
     const TYPE = '.card-label, .project-card .space-y-1\\.5 > p:first-child, .terminal-body > p:first-child, .skill-cat-head .cat-count';
     function animateBox(box, base) {
       if (reduce) { box.classList.add('traced'); return; }
       if (!box.querySelector(':scope > .trace')) { const t = document.createElement('span'); t.className = 'trace'; t.setAttribute('aria-hidden', 'true'); box.prepend(t); }
       box.style.setProperty('--td', base + 'ms');
-      box.querySelectorAll(DECODE).forEach(el => decodeLater(el, base + 250));
       box.querySelectorAll(TYPE).forEach(el => typeLater(el, base + 150));
       box.querySelectorAll('.social-cmd, .terminal-line').forEach((r, i) => r.style.setProperty('--r', i));
       requestAnimationFrame(() => box.classList.add('traced'));
@@ -700,7 +664,6 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
     if (!finePointer || reduce) return;
 
     document.querySelectorAll('.btn-terminal, .resume-btn, #to-top').forEach(btn => {
-      if (btn.closest('.hover-overlay')) return;
       btn.addEventListener('pointermove', e => {
         const r = btn.getBoundingClientRect();
         const x = (e.clientX - r.left - r.width / 2) * 0.22, y = (e.clientY - r.top - r.height / 2) * 0.3;
@@ -742,14 +705,14 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let W = 0, H = 0, nodes = [], pulses = [], raf = 0, last = 0, lastScroll = window.scrollY;
     const mouse = { x: -9999, y: -9999 };
-    const LINK = 130, REACH = 170;
+    const LINK = 110, REACH = 170;
 
     const mk = () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.3 + .9, glow: 0, alert: 0 });
     function size() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = innerWidth; H = innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(110, (W * H) / (W < 640 ? 11000 : 14000)));
+      const n = Math.round(Math.min(65, (W * H) / (W < 640 ? 18000 : 22000)));
       while (nodes.length < n) nodes.push(mk());
       nodes.length = n;
       if (reduce) draw(false);
@@ -758,7 +721,7 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
     function draw(move = true) {
       const light = document.body.classList.contains('light-mode');
       const G = (light ? themeRGB.nd : themeRGB.nb).join(','), HI = themeRGB.nb.map(v => Math.min(255, v + 20)).join(','), PALE = themeRGB.nl.join(','), AL = themeRGB.alert.join(',');
-      const baseA = light ? .16 : .26;
+      const baseA = light ? .12 : .17;
       ctx.clearRect(0, 0, W, H);
 
       const dy = window.scrollY - lastScroll; lastScroll = window.scrollY;
@@ -888,7 +851,7 @@ const tcw = (k, t, a = 1) => `rgba(${themeRGB[k].map(v => Math.round(v + (255 - 
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     cards.forEach(card => {
-      const btn = card.querySelector('.hover-overlay .btn-terminal');
+      const btn = card.querySelector('.card-link');
       const label = btn ? btn.textContent.trim() : '';
       let typer = 0;
       card.addEventListener('pointerenter', () => {

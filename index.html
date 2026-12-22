@@ -50,35 +50,6 @@
   <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode'); } catch (e) {}</script>
   <a href="#main" class="skip-link">Skip to content</a>
 
-  <div id="boot" aria-hidden="true"><div id="boot-log"></div><p class="boot-skip">press any key to skip</p></div>
-  <script>
-  (function () {
-    var b = document.body, seen = false;
-    try { seen = sessionStorage.getItem('booted') === '1'; } catch (e) {}
-    if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    b.classList.add('booting');
-    var lines = ['[ OK ] Mounting /home/deekshant', '[ OK ] Starting threat detection service', '[ OK ] Loading SOC dashboard', '[ OK ] Establishing secure channel', '> ACCESS GRANTED. Welcome, guest.'];
-    var log = document.getElementById('boot-log'), i = 0, done = false, t;
-    function finish() {
-      if (done) return; done = true; clearTimeout(t);
-      try { sessionStorage.setItem('booted', '1'); } catch (e) {}
-      document.getElementById('boot').classList.add('out');
-      setTimeout(function () { b.classList.remove('booting'); }, 380);
-      removeEventListener('keydown', finish); removeEventListener('pointerdown', finish);
-    }
-    function next() {
-      if (i < lines.length) {
-        var p = document.createElement('p'); p.textContent = lines[i];
-        if (i === lines.length - 1) p.className = 'grant';
-        log.appendChild(p); i++; t = setTimeout(next, i === lines.length ? 420 : 170);
-      } else finish();
-    }
-    addEventListener('keydown', finish); addEventListener('pointerdown', finish);
-    t = setTimeout(next, 150);
-  })();
-
-  </script>
-
   <script>
   (function () {
     var ctx = null, on = false;
@@ -337,6 +308,7 @@
             <span class="skill-tag">Blue Teaming</span>
             <span class="skill-tag">SOC Operations</span>
             <span class="skill-tag">Wazuh (SIEM)</span>
+            <span class="skill-tag">MITRE ATT&amp;CK</span>
           </div>
         </div>
 
@@ -355,6 +327,7 @@
             <span class="skill-tag">Python</span>
             <span class="skill-tag">Java</span>
             <span class="skill-tag">Bash</span>
+            <span class="skill-tag">PowerShell</span>
           </div>
         </div>
 
@@ -389,21 +362,107 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal stagger">
 
+        <a href="https://github.com/deekshantdahal12/PowershellSecurityOperation" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">WinSOC</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">01 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">WinSOC</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Windows Security Audit Toolkit</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              A PowerShell toolkit that checks a Windows machine for hidden startup entries, risky services, suspicious processes, brute-force sign-ins and weak settings, then writes an HTML, JSON or CSV report with MITRE ATT&amp;CK techniques.
+            </p>
+          </div>
+          <div class="tech-row">
+            <span class="tech-pill">PowerShell</span>
+            <span class="tech-pill">Windows Event Logs</span>
+            <span class="tech-pill">WMI</span>
+            <span class="tech-pill">MITRE ATT&amp;CK</span>
+          </div>
+          <span class="card-link">[ VIEW ON GITHUB ]</span>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/Mini_SOAR" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">SOAR</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">02 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">MiniSOAR</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Phishing Triage Automation</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              Takes a suspicious email, checks the sender IP on AbuseIPDB and the links on VirusTotal, scores the risk and recommends whether to quarantine it. A failed lookup is reported as inconclusive, never as safe.
+            </p>
+          </div>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">AbuseIPDB API</span>
+            <span class="tech-pill">VirusTotal API</span>
+            <span class="tech-pill">Incident Response</span>
+          </div>
+          <span class="card-link">[ VIEW ON GITHUB ]</span>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/email_analyzer" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">EMAIL</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">03 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Email Header Analyzer</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Phishing and Spoofing Detection</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              Reads raw email headers and explains what looks wrong: failed SPF, DKIM or DMARC, mismatched reply addresses, misleading display names and lookalike domains. Runs offline and gives a score out of 100.
+            </p>
+          </div>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">SPF / DKIM / DMARC</span>
+            <span class="tech-pill">Regex</span>
+          </div>
+          <span class="card-link">[ VIEW ON GITHUB ]</span>
+        </a>
+
+        <a href="https://github.com/deekshantdahal12/VirusTotal-IOC-Checker" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
+          <div class="card-watermark">IOC</div>
+          <div class="corner-tl"></div>
+          <div class="corner-br"></div>
+          <div class="flex items-start justify-between mb-3">
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">04 /</span>
+            <span class="status-badge status-active">[ ACTIVE ]</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white/80 mb-2">VirusTotal IOC Scanner</h3>
+          <div class="space-y-1.5">
+            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Threat Intelligence Lookups</p>
+            <p class="text-gray-400 text-xs font-mono leading-relaxed">
+              Checks IP addresses, domains, URLs and file hashes against VirusTotal, one at a time or from a list. It recognises the type, accepts defanged values and exports the results to CSV or JSON.
+            </p>
+          </div>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">VirusTotal API</span>
+            <span class="tech-pill">CTI</span>
+            <span class="tech-pill">IOC</span>
+          </div>
+          <span class="card-link">[ VIEW ON GITHUB ]</span>
+        </a>
+
         <a href="https://github.com/deekshantdahal12/E-commerce" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
           <div class="card-watermark">NEPAL MART</div>
           <div class="corner-tl"></div>
           <div class="corner-br"></div>
-          <div class="hover-overlay">
-            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
-            <div class="flex flex-wrap gap-1 justify-center px-4">
-              <span class="tech-pill">PHP</span>
-              <span class="tech-pill">MySQL</span>
-              <span class="tech-pill">JavaScript</span>
-              <span class="tech-pill">Stripe API</span>
-            </div>
-          </div>
           <div class="flex items-start justify-between mb-3">
-            <span class="font-mono text-[10px] text-neon/50 tracking-widest">01 /</span>
+            <span class="font-mono text-[10px] text-neon/50 tracking-widest">05 /</span>
             <span class="status-badge status-active">[ ACTIVE ]</span>
           </div>
           <h3 class="font-display font-bold text-lg text-white/80 mb-2">Nepal Mart</h3>
@@ -413,105 +472,13 @@
               A multi-vendor ecommerce platform connecting local farmers and businesses with customers for fresh local produce. Features vendor management, product ratings, reviews, and integrated Stripe payment processing.
             </p>
           </div>
-        </a>
-
-        <a href="https://github.com/deekshantdahal12/PowershellSecurityOperation" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark">WinSOC</div>
-          <div class="corner-tl"></div>
-          <div class="corner-br"></div>
-          <div class="hover-overlay">
-            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
-            <div class="flex flex-wrap gap-1 justify-center px-4">
-              <span class="tech-pill">Windows Event Log API</span>
-              <span class="tech-pill">Registry / WMI · MITRE ATT&CK Framework</span>
-              <span class="tech-pill"> SHA-256 File Hashing</span>
-            </div>
+          <div class="tech-row">
+            <span class="tech-pill">PHP</span>
+            <span class="tech-pill">MySQL</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Stripe API</span>
           </div>
-          <div class="flex items-start justify-between mb-3">
-            <span class="font-mono text-[10px] text-neon/50 tracking-widest">02 /</span>
-            <span class="status-badge status-active">[ ACTIVE ]</span>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white/80 mb-2">WinSOC</h3>
-          <div class="space-y-1.5">
-            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Windows Security Operations & Compliance Toolkit</p>
-            <p class="text-gray-400 text-xs font-mono leading-relaxed">
-              An enterprise-grade PowerShell toolkit that unifies security auditing, real-time threat detection, brute force analysis, memory forensics, and MITRE ATT&CK-mapped compliance reporting into a single, interactive platform for Windows environments.
-            </p>
-          </div>
-        </a>
-
-        <a href="https://github.com/deekshantdahal12/email_analyzer" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark">EMAIL</div>
-          <div class="corner-tl"></div>
-          <div class="corner-br"></div>
-          <div class="hover-overlay">
-            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
-            <div class="flex flex-wrap gap-1 justify-center px-4">
-              <span class="tech-pill">Python</span>
-            </div>
-          </div>
-          <div class="flex items-start justify-between mb-3">
-            <span class="font-mono text-[10px] text-neon/50 tracking-widest">03 /</span>
-            <span class="status-badge status-active">[ ACTIVE ]</span>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Email Analyzer</h3>
-          <div class="space-y-1.5">
-            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Analyze Header of the Email</p>
-            <p class="text-gray-400 text-xs font-mono leading-relaxed">
-              This Python script uses regular expressions to analyze raw email headers and calculate a phishing risk score based on security protocol failures.
-            </p>
-          </div>
-        </a>
-
-        <a href="https://github.com/deekshantdahal12/Mini_SOAR" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark">SOAR</div>
-          <div class="corner-tl"></div>
-          <div class="corner-br"></div>
-          <div class="hover-overlay">
-            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
-            <div class="flex flex-wrap gap-1 justify-center px-4">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">REST APIs</span>
-              <span class="tech-pill">SOAR & Incident Response Playbook</span>
-            </div>
-          </div>
-          <div class="flex items-start justify-between mb-3">
-            <span class="font-mono text-[10px] text-neon/50 tracking-widest">04 /</span>
-            <span class="status-badge status-active">[ ACTIVE ]</span>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white/80 mb-2">SOAR</h3>
-          <div class="space-y-1.5">
-            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// Security Orchestration Automation and Response</p>
-            <p class="text-gray-400 text-xs font-mono leading-relaxed">
-              SOAR is a security framework that connects different security tools together and uses automated workflows to investigate and respond to cyber threats without needing human intervention.
-            </p>
-          </div>
-        </a>
-
-        <a href="https://github.com/deekshantdahal12/VirusTotal-IOC-Checker" target="_blank" rel="noopener noreferrer" class="project-card p-5 min-h-[220px]">
-          <div class="card-watermark">Virus Total</div>
-          <div class="corner-tl"></div>
-          <div class="corner-br"></div>
-          <div class="hover-overlay">
-            <span class="btn-terminal text-sm mb-3">[ VIEW ON GITHUB ]</span>
-            <div class="flex flex-wrap gap-1 justify-center px-4">
-              <span class="tech-pill">Python</span>
-              <span class="tech-pill">VirusTotal API</span>
-              <span class="tech-pill">CTI</span>
-              <span class="tech-pill">IOC</span>
-            </div>
-          </div>
-          <div class="flex items-start justify-between mb-3">
-            <span class="font-mono text-[10px] text-neon/50 tracking-widest">05 /</span>
-            <span class="status-badge status-active">[ ACTIVE ]</span>
-          </div>
-          <h3 class="font-display font-bold text-lg text-white/80 mb-2">Virus Total</h3>
-          <div class="space-y-1.5">
-            <p class="font-mono text-[10px] text-neon/60 tracking-widest">// VirusTotal Automated IOC Scanner</p>
-            <p class="text-gray-400 text-xs font-mono leading-relaxed">
-            This Python script acts as an automated threat intelligence scanner that identifies, classifies, and checks Indicators of Compromise (IOCs) against the VirusTotal API to flag malicious infrastructure.
-            </p>
-          </div>
+          <span class="card-link">[ VIEW ON GITHUB ]</span>
         </a>
 
       </div>
